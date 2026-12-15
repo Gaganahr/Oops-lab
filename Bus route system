@@ -1,0 +1,26 @@
+import java.util.*;
+public class BusRouteSystem {
+    public static void main(String[] args) {
+        LinkedList<String> route = new LinkedList<>();
+        Scanner sc = new Scanner(System.in)
+       route.addFirst("Majestic");
+        route.addLast("Indiranagar");
+        route.add(1, "MG Road");
+        System.out.println("Route: " + route);
+        System.out.print("Enter stop to add & pos: ");
+        String addStop = sc.next();
+        int pos = sc.nextInt();
+        route.add(pos, addStop);
+        System.out.println("Added " + addStop + ". Route: " + route);
+
+        System.out.print("Enter stop to remove: ");
+        String remStop = sc.next();
+        System.out.println(route.remove(remStop) ? "Removed " + remStop + ". Route: " + route : "Stop not found!");
+
+        System.out.print("Enter stop to search: ");
+        int idx = route.indexOf(sc.next());
+        System.out.println(idx != -1 ? "Found at position " + idx : "Stop not found!");
+
+        sc.close();
+    }
+}
