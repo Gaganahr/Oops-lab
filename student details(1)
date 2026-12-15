@@ -1,0 +1,73 @@
+package com.studyopedia;
+import java.util.Scanner;
+class Student {
+    private String usn;
+    private String name;
+
+    public void acceptDetails(Scanner sc, Student[] students, int count) {
+
+        while (true) {
+            System.out.print("Enter USN (exactly 10 characters): ");
+            usn = sc.nextLine();
+
+            boolean unique = true;
+
+            if (usn.length() != 10) {
+                System.out.println("USN must contain exactly 10 characters!");
+                continue;
+            }
+            for (int i = 0; i < count; i++) {
+                if (students[i].usn.equals(usn)) {
+                    unique = false;
+                    break;
+                }
+            }
+
+            if (unique) {
+                break;
+            } else {
+                System.out.println("USN already exists! Enter a unique USN.");
+            }
+        }
+        while (true) {
+            System.out.print("Enter Name: ");
+            name = sc.nextLine();
+
+            if (name.matches("[a-zA-Z ]+")) {
+                break;
+            } else {
+                System.out.println("Name must contain only alphabets!");
+            }
+        }
+    }
+    public void displayDetails() {
+        System.out.println("USN: " + usn);
+        System.out.println("Name: " + name);
+        System.out.println("--------------------");
+    }
+}
+
+public class StudentTestt {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of students: ");
+        int n = Integer.parseInt(sc.nextLine());
+        Student[] students = new Student[n];
+        for (int i = 0; i < n; i++) {
+            students[i] = new Student();
+
+            System.out.println("\nEnter details for Student " + (i + 1));
+            students[i].acceptDetails(sc, students, i);
+        }
+        System.out.println("\n===== Student Details =====");
+
+        for (int i = 0; i < n; i++) {
+            System.out.println("Student " + (i + 1) + ":");
+            students[i].displayDetails();
+        }
+
+        sc.close();
+    }
+}
